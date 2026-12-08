@@ -220,37 +220,23 @@
     <!-- MUJA PRIME Professional Responsive Upgrade -->
     <link rel="stylesheet" href="/professional.css?v=20261208-nexabot-workspace-v2">
     <script src="/professional-ui.js?v=20261208-nexabot-workspace-v2" defer></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" referrerpolicy="no-referrer">
 </head>
-<body>
+<body class="muja-unified-app">
   <!-- Hidden checkbox untuk sidebar -->
 <input class="hidden" id="sidebar-toggle" type="checkbox"/>
 <label class="sidebar-overlay" for="sidebar-toggle"></label>
 
 <!-- Sidebar Menu -->
 <aside class="muja-sidebar">
-    <div class="sidebar-header">
-        <h3>Muja Prime</h3>
-        <label class="sidebar-close" for="sidebar-toggle">
-            <svg fill="none" height="20" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="20">
-                <line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/>
-            </svg>
-        </label>
-    </div>
+    <div class="sidebar-header"><a class="sidebar-brand" href="/" aria-label="Muja Prime Beranda"><img src="/muja-mp-logo.webp" alt="Logo Muja Prime"><span>MUJAPRIME</span></a><label class="sidebar-close" for="sidebar-toggle" aria-label="Tutup menu"><svg fill="none" height="20" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="20"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg></label></div>
     <div class="sidebar-content">
-        <ul class="sidebar-menu">
-            <li><a href="/">Beranda</a></li>
-            <li><a href="/semua-produk/">Semua Produk</a></li>
-            <li><a href="/tukar-point/">Tukar Poin</a></li>
-            <li><a href="/top-pembeli/">Top Pembeli</a></li>
-            <li><a href="/kontak/">Kontak</a></li>
-            <li><a href="/tentang/">Tentang</a></li>
-            <li><a href="/disclaimer/">Disclaimer</a></li>
-            <li><a href="/kebijakan-privasi/">Kebijakan Privasi</a></li>
-            <li><a href="/syarat-ketentuan/">Syarat &amp; Ketentuan</a></li>
-        </ul>
+        <ul class="sidebar-menu"><li class="sidebar-section-label">MENU UTAMA</li><li><a href="/" aria-label="Beranda"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Beranda</span></a></li><li><a href="/semua-produk/" aria-label="Semua Produk"><i class="fa-solid fa-border-all" aria-hidden="true"></i><span>Semua Produk</span></a></li><li><a href="/tukar-point/" aria-label="Tukar Poin"><i class="fa-solid fa-coins" aria-hidden="true"></i><span>Tukar Poin</span></a></li><li><a href="/top-pembeli/" aria-label="Top Pembeli"><i class="fa-solid fa-ranking-star" aria-hidden="true"></i><span>Top Pembeli</span></a></li><li class="sidebar-section-label">INFORMASI</li><li><a href="/kontak/" aria-label="Kontak"><i class="fa-regular fa-envelope" aria-hidden="true"></i><span>Kontak</span></a></li><li><a href="/tentang/" aria-label="Tentang"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Tentang</span></a></li><li><a href="/disclaimer/" aria-label="Disclaimer"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>Disclaimer</span></a></li><li><a href="/kebijakan-privasi/" aria-label="Kebijakan Privasi"><i class="fa-solid fa-building-shield" aria-hidden="true"></i><span>Kebijakan Privasi</span></a></li><li><a href="/syarat-ketentuan/" aria-label="Syarat dan Ketentuan"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>Syarat &amp; Ketentuan</span></a></li></ul>
     </div>
     <div class="sidebar-footer"></div>
 </aside>
+<button type="button" id="desktopSidebarToggle" class="workspace-rail-toggle sidebar-rail-toggle" aria-controls="mujaDesktopSidebar" aria-expanded="true" aria-label="Ciutkan sidebar" title="Ciutkan sidebar"><span aria-hidden="true">«</span></button><button type="button" id="savedPanelToggle" class="workspace-rail-toggle saved-rail-toggle" aria-controls="cartSidebar" aria-expanded="true" aria-label="Sembunyikan produk tersimpan" title="Sembunyikan produk tersimpan"><span aria-hidden="true">»</span></button>
+
 
 <!-- Header -->
 <!-- Header -->
@@ -384,5 +370,7 @@
     <script src="/theme.js?v=20260603-theme-chat-global-v3"></script>
     <script src="/liquid-icons.js?v=20260603-theme-chat-global-v3" defer></script>
 <script src="/ai-chat-global.js?v=20260603-theme-chat-global-v3"></script>
+<link rel="stylesheet" href="/muja-unified-design.css?v=20261208-unified-v1">
+<script src="/muja-unified-ui.js?v=20261208-unified-v1"></script>
 </body>
 </html>
