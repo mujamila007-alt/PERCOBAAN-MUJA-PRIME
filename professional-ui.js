@@ -1,4 +1,44 @@
 /* MUJA PRIME progressive UX helpers. No business logic is replaced. */
+// Desktop-only NEXABOT-style workspace controls. These only toggle layout classes.
+window.toggleDesktopSidebar = function(){
+  const body = document.body;
+  if (!body) return;
+  const collapsed = body.classList.toggle('muja-sidebar-collapsed');
+  const button = document.getElementById('desktopSidebarToggle');
+  if (button) {
+    button.setAttribute('aria-expanded', String(!collapsed));
+    button.setAttribute('aria-label', collapsed ? 'Tampilkan sidebar' : 'Ciutkan sidebar');
+    button.title = collapsed ? 'Tampilkan sidebar' : 'Ciutkan sidebar';
+    const icon = button.querySelector('span'); if (icon) icon.textContent = collapsed ? '»' : '«';
+  }
+};
+
+window.toggleSavedPanel = function(){
+  const body = document.body;
+  if (!body) return;
+  const hidden = body.classList.toggle('muja-saved-panel-collapsed');
+  const button = document.getElementById('savedPanelToggle');
+  if (button) {
+    button.setAttribute('aria-expanded', String(!hidden));
+    button.setAttribute('aria-label', hidden ? 'Tampilkan produk tersimpan' : 'Sembunyikan produk tersimpan');
+    button.title = hidden ? 'Tampilkan produk tersimpan' : 'Sembunyikan produk tersimpan';
+    const icon = button.querySelector('span'); if (icon) icon.textContent = hidden ? '«' : '»';
+  }
+};
+
+window.toggleAdminSidebar = function(){
+  const body = document.body;
+  if (!body) return;
+  const collapsed = body.classList.toggle('admin-sidebar-collapsed');
+  const button = document.getElementById('adminSidebarToggle');
+  if (button) {
+    button.setAttribute('aria-expanded', String(!collapsed));
+    button.setAttribute('aria-label', collapsed ? 'Tampilkan menu admin' : 'Ciutkan menu admin');
+    button.title = collapsed ? 'Tampilkan menu admin' : 'Ciutkan menu admin';
+    const icon = button.querySelector('span'); if (icon) icon.textContent = collapsed ? '»' : '«';
+  }
+};
+
 (function(){
   'use strict';
   const ready = (fn) => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn, {once:true}) : fn();

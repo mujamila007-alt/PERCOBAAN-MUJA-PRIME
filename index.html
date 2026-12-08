@@ -787,8 +787,8 @@
     <script defer src="/install-popup.js?v=20260910-device-install-v3"></script>
 
     <!-- MUJA PRIME Professional Responsive Upgrade -->
-    <link rel="stylesheet" href="/professional.css?v=20261208-nexabot-workspace-v2">
-    <script src="/professional-ui.js?v=20261208-nexabot-workspace-v2" defer></script>
+    <link rel="stylesheet" href="/professional.css?v=20261208-nexabot-workspace-v3">
+    <script src="/professional-ui.js?v=20261208-nexabot-workspace-v3" defer></script>
 </head>
 
 <body class="muja-home-app">
@@ -903,7 +903,7 @@
     <div class="search-bar" id="searchBarMobile"><form onsubmit="searchProducts(event)"><input autocomplete="off" placeholder="Cari produk..." type="text"/><button type="submit"><svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="18"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> Cari</button></form></div>
 
     <!-- Sidebar -->
-    <aside class="muja-sidebar">
+    <aside class="muja-sidebar" id="mujaDesktopSidebar">
         <div class="sidebar-header"><h3>Muja Prime</h3><label class="sidebar-close" for="sidebar-toggle"><svg fill="none" height="20" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="20"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg></label></div>
         <div class="sidebar-content"><ul class="sidebar-menu">
             <li><a href="/">Beranda</a></li>
@@ -918,6 +918,14 @@
         </ul></div>
         <div class="sidebar-footer"><div class="social-links"></div></div>
     </aside>
+
+    <!-- Desktop workspace controls: collapse the navigation and saved-products rail. -->
+    <button type="button" id="desktopSidebarToggle" class="workspace-rail-toggle sidebar-rail-toggle"
+            aria-controls="mujaDesktopSidebar" aria-expanded="true" aria-label="Ciutkan sidebar" title="Ciutkan sidebar"
+            onclick="toggleDesktopSidebar()"><span aria-hidden="true">«</span></button>
+    <button type="button" id="savedPanelToggle" class="workspace-rail-toggle saved-rail-toggle"
+            aria-controls="cartSidebar" aria-expanded="true" aria-label="Sembunyikan produk tersimpan" title="Sembunyikan produk tersimpan"
+            onclick="toggleSavedPanel()"><span aria-hidden="true">»</span></button>
 
     <!-- Main Content -->
     <main class="main-content"><div class="container">
