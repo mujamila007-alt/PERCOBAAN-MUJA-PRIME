@@ -15,7 +15,7 @@
 
     // Mark the correct bottom-nav item active according to route.
     const path = location.pathname.replace(/\/+$/,'') || '/';
-    document.querySelectorAll('.mobile-nav a[href], .bottom-nav a[href]').forEach(a => {
+    document.querySelectorAll('.mobile-nav a[href], .bottom-nav a[href], .sidebar-menu a[href]').forEach(a => {
       let href = a.getAttribute('href') || '';
       if (!href || href.startsWith('javascript:') || href.startsWith('#')) return;
       try {

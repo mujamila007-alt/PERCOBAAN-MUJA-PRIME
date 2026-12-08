@@ -787,11 +787,11 @@
     <script defer src="/install-popup.js?v=20260910-device-install-v3"></script>
 
     <!-- MUJA PRIME Professional Responsive Upgrade -->
-    <link rel="stylesheet" href="/professional.css?v=20261208-desktop-sidebar-v1">
-    <script src="/professional-ui.js?v=20260907-pro-v2" defer></script>
+    <link rel="stylesheet" href="/professional.css?v=20261208-nexabot-workspace-v2">
+    <script src="/professional-ui.js?v=20261208-nexabot-workspace-v2" defer></script>
 </head>
 
-<body>
+<body class="muja-home-app">
     <input class="hidden" id="sidebar-toggle" type="checkbox"/>
     <label class="sidebar-overlay" for="sidebar-toggle"></label>
 
@@ -987,6 +987,7 @@
 <circle cx="9" cy="20" r="1" fill="currentColor"/>
 </svg>Produk Tersimpan</h3><button class="cart-close" onclick="toggleCart()">×</button></div>
         <div class="cart-items" id="cartItems"><div class="cart-empty"><p>Belum ada produk tersimpan</p></div></div>
+        <div class="cart-rail-footer"><a href="/semua-produk/">Jelajahi Produk <span aria-hidden="true">→</span></a></div>
     </div>
     
     <div class="muja-activity-tracker" id="mujaTracker"></div>
@@ -1048,7 +1049,7 @@ function updateCartUI(){
     if(!ci) return;
     cart = JSON.parse(localStorage.getItem('mujaCart') || '[]');
     if(!cart.length){
-        ci.innerHTML = '<div class="cart-empty"><p style="color:#242433;">Belum ada produk tersimpan</p></div>';
+        ci.innerHTML = '<div class="cart-empty"><span class="cart-empty-icon" aria-hidden="true">◇</span><strong>Belum ada produk tersimpan</strong><p>Simpan produk favorit untuk melihatnya di sini.</p></div>';
         return;
     }
     ci.innerHTML = cart.map(function(item){
