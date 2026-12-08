@@ -14,20 +14,23 @@ window.toggleDesktopSidebar = function(){
 };
 
 window.toggleSavedPanel = function(){
-  const body = document.body;
-  if (!body) return;
-  const hidden = body.classList.toggle('muja-saved-panel-collapsed');
-  // Close the legacy cart overlay when the dedicated saved-products rail is hidden.
-  if (hidden) {
-    document.getElementById('cartSidebar')?.classList.remove('open');
-    document.getElementById('cartOverlay')?.classList.remove('open');
+  const panel = document.getElementById('cartSidebar');
+  const overlay = document.getElementById('cartOverlay');
+  if (!panel) return;
+  const isOpen = panel.classList.contains('open');
+  if (isOpen) {
+    if (typeof window.closeCart === 'function') window.closeCart();
+    else { panel.classList.remove('open'); overlay?.classList.remove('open'); }
+  } else {
+    if (typeof window.toggleCart === 'function') window.toggleCart();
+    else { panel.classList.add('open'); overlay?.classList.add('open'); }
   }
   const button = document.getElementById('savedPanelToggle');
+  const open = panel.classList.contains('open');
   if (button) {
-    button.setAttribute('aria-expanded', String(!hidden));
-    button.setAttribute('aria-label', hidden ? 'Tampilkan produk tersimpan' : 'Sembunyikan produk tersimpan');
-    button.title = hidden ? 'Tampilkan produk tersimpan' : 'Sembunyikan produk tersimpan';
-    const icon = button.querySelector('span'); if (icon) icon.textContent = hidden ? '«' : '»';
+    button.setAttribute('aria-expanded', String(open));
+    button.setAttribute('aria-label', open ? 'Tutup produk tersimpan' : 'Buka produk tersimpan');
+    button.title = open ? 'Tutup produk tersimpan' : 'Produk tersimpan';
   }
 };
 
@@ -52,13 +55,13 @@ window.toggleAdminSidebar = function(){
     if (document.body) document.body.dataset.mujaUi = 'professional';
 
 
-    // Match the desktop app-shell on narrow screens: compact icon rails stay visible.
+    // Keep the compact sidebar state; the mobile layout switches to the bottom app bar.
     // These classes affect layout only; they do not touch cart data or application state.
     if (document.body) {
       const isStore = document.body.classList.contains('muja-home-app');
       const isAdmin = !!document.getElementById('mainPanel');
       if (isStore && window.matchMedia('(max-width: 768px)').matches) {
-        document.body.classList.add('muja-sidebar-collapsed', 'muja-saved-panel-collapsed');
+        document.body.classList.add('muja-sidebar-collapsed');
       }
       if (isAdmin && window.matchMedia('(max-width: 900px)').matches) {
         document.body.classList.add('admin-sidebar-collapsed');
@@ -74,7 +77,6 @@ window.toggleAdminSidebar = function(){
       };
       if (isStore) {
         syncRailButton('desktopSidebarToggle', document.body.classList.contains('muja-sidebar-collapsed'), 'Ciutkan sidebar', 'Tampilkan sidebar', '»', '«');
-        syncRailButton('savedPanelToggle', document.body.classList.contains('muja-saved-panel-collapsed'), 'Sembunyikan produk tersimpan', 'Tampilkan produk tersimpan', '«', '»');
       }
       if (isAdmin) {
         syncRailButton('adminSidebarToggle', document.body.classList.contains('admin-sidebar-collapsed'), 'Ciutkan menu admin', 'Tampilkan menu admin', '»', '«');

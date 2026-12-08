@@ -1,0 +1,340 @@
+/* MUJA PRIME NAVIGATION V4
+   Desktop: compact left rail + header saved-products icon.
+   Mobile: Android-style bottom navigation. UI-only; no data/business logic. */
+
+:root{
+  --muja-nav-header-height:76px;
+  --muja-nav-sidebar-open:252px;
+  --muja-nav-sidebar-compact:82px;
+  --muja-nav-bottom-height:72px;
+}
+
+/* DESKTOP APP SHELL */
+@media (min-width:769px){
+  html body.muja-unified-app{
+    --muja-sidebar-current:var(--muja-nav-sidebar-compact)!important;
+    padding:var(--muja-nav-header-height) 0 34px var(--muja-nav-sidebar-compact)!important;
+    min-width:0!important;
+  }
+  html body.muja-unified-app:not(.muja-sidebar-collapsed){
+    --muja-sidebar-current:var(--muja-nav-sidebar-open)!important;
+    padding-left:var(--muja-nav-sidebar-open)!important;
+  }
+  html body.muja-unified-app.muja-sidebar-collapsed{
+    --muja-sidebar-current:var(--muja-nav-sidebar-compact)!important;
+    padding-left:var(--muja-nav-sidebar-compact)!important;
+  }
+
+  html body.muja-unified-app .muja-sidebar{
+    display:flex!important;
+    position:fixed!important;
+    top:0!important;left:0!important;right:auto!important;bottom:0!important;
+    width:var(--muja-sidebar-current)!important;
+    height:100vh!important;height:100dvh!important;
+    max-height:100dvh!important;
+    z-index:330!important;
+    overflow:hidden!important;
+    transition:width .24s ease!important;
+  }
+  html body.muja-unified-app .muja-header{
+    position:fixed!important;
+    top:0!important;left:var(--muja-sidebar-current)!important;right:0!important;
+    width:auto!important;
+    height:var(--muja-nav-header-height)!important;
+    min-height:var(--muja-nav-header-height)!important;
+    z-index:320!important;
+    transition:left .24s ease!important;
+  }
+  html body.muja-unified-app .muja-header .header-wrapper{
+    height:var(--muja-nav-header-height)!important;
+    min-height:var(--muja-nav-header-height)!important;
+  }
+  html body.muja-unified-app #desktopSidebarToggle{
+    display:flex!important;
+    position:fixed!important;
+    top:50%!important;
+    left:calc(var(--muja-sidebar-current) - 18px)!important;
+    right:auto!important;
+    transform:translateY(-50%)!important;
+    z-index:360!important;
+    width:36px!important;height:42px!important;min-height:42px!important;
+    border-radius:22px!important;
+  }
+  html body.muja-unified-app .workspace-rail-toggle.saved-rail-toggle{
+    display:none!important;
+  }
+
+  /* Saved products is a header icon, not a permanent right-side column. */
+  html body.muja-unified-app .muja-header .saved-products-trigger{
+    position:relative!important;inset:auto!important;transform:none!important;
+    display:inline-flex!important;flex:0 0 44px!important;
+    width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;
+    align-items:center!important;justify-content:center!important;
+    border-radius:13px!important;
+    background:rgba(255,255,255,.055)!important;
+    border:1px solid var(--muja-line)!important;
+    color:var(--muja-text)!important;
+    cursor:pointer!important;
+    box-shadow:none!important;
+    z-index:auto!important;
+  }
+  html body.muja-unified-app .muja-header .saved-products-trigger:hover,
+  html body.muja-unified-app .muja-header .saved-products-trigger[aria-expanded="true"]{
+    color:var(--muja-gold)!important;background:rgba(255,255,255,.10)!important;
+    border-color:rgba(243,211,74,.35)!important;
+  }
+  html body.muja-unified-app .muja-header .saved-products-trigger svg{
+    width:20px!important;height:20px!important;display:block!important;
+  }
+  html body.muja-unified-app .muja-header .saved-products-trigger .cart-badge{
+    position:absolute!important;top:-5px!important;right:-5px!important;
+    min-width:17px!important;height:17px!important;padding:0 4px!important;
+    align-items:center!important;justify-content:center!important;
+    border:1px solid #141918!important;border-radius:999px!important;
+    background:var(--muja-gold)!important;color:#171916!important;
+    font-size:9px!important;font-weight:850!important;line-height:1!important;
+  }
+
+  /* Saved-products drawer: hidden until the header icon is pressed. */
+  html body.muja-unified-app :is(#cartSidebar,.cart-sidebar){
+    position:fixed!important;
+    top:calc(var(--muja-nav-header-height) + 12px)!important;
+    right:14px!important;bottom:14px!important;left:auto!important;
+    width:min(380px,calc(100vw - var(--muja-sidebar-current) - 34px))!important;
+    max-width:380px!important;height:auto!important;max-height:none!important;
+    display:flex!important;flex-direction:column!important;
+    transform:translateX(calc(100% + 28px))!important;
+    opacity:0!important;visibility:hidden!important;pointer-events:none!important;
+    z-index:540!important;
+    border:1px solid var(--muja-line)!important;border-radius:22px!important;
+    overflow:hidden!important;
+    transition:transform .26s ease,opacity .22s ease,visibility .22s ease!important;
+  }
+  html body.muja-unified-app :is(#cartSidebar,.cart-sidebar).open{
+    transform:translateX(0)!important;opacity:1!important;visibility:visible!important;
+    pointer-events:auto!important;
+  }
+  html body.muja-unified-app #cartOverlay,
+  html body.muja-unified-app .cart-overlay{
+    display:block!important;position:fixed!important;inset:0!important;
+    opacity:0!important;visibility:hidden!important;pointer-events:none!important;
+    background:rgba(3,8,7,.58)!important;
+    backdrop-filter:blur(3px)!important;-webkit-backdrop-filter:blur(3px)!important;
+    z-index:530!important;transition:opacity .22s ease,visibility .22s ease!important;
+  }
+  html body.muja-unified-app #cartOverlay.open,
+  html body.muja-unified-app .cart-overlay.open{
+    opacity:1!important;visibility:visible!important;pointer-events:auto!important;
+  }
+  html body.muja-unified-app .cart-close{
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    width:34px!important;height:34px!important;min-width:34px!important;
+    border-radius:10px!important;
+  }
+  html body.muja-unified-app .mobile-nav{display:none!important;}
+}
+
+/* MOBILE: no left sidebar; Android-style bottom navigation. */
+@media (max-width:768px){
+  html body.muja-unified-app{
+    --muja-sidebar-current:0px!important;
+    padding:70px 0 calc(var(--muja-nav-bottom-height) + 24px + env(safe-area-inset-bottom)) 0!important;
+    min-width:0!important;
+    overflow-x:hidden!important;
+  }
+  html body.muja-unified-app .muja-sidebar,
+  html body.muja-unified-app #sidebar-toggle,
+  html body.muja-unified-app .sidebar-overlay,
+  html body.muja-unified-app #desktopSidebarToggle,
+  html body.muja-unified-app .menu-toggle{
+    display:none!important;
+  }
+  html body.muja-unified-app .muja-header{
+    position:fixed!important;top:0!important;left:0!important;right:0!important;
+    width:100%!important;height:64px!important;min-height:64px!important;
+    padding:0 10px!important;border-radius:0!important;z-index:420!important;
+  }
+  html body.muja-unified-app .muja-header .container{
+    width:100%!important;max-width:none!important;padding:0!important;margin:0!important;
+  }
+  html body.muja-unified-app .muja-header .header-wrapper{
+    width:100%!important;height:64px!important;min-height:64px!important;
+    display:flex!important;align-items:center!important;gap:7px!important;
+  }
+  html body.muja-unified-app .muja-header .logo-section{
+    flex:0 0 auto!important;min-width:0!important;gap:0!important;
+  }
+  html body.muja-unified-app .muja-header .site-title{
+    font-size:14px!important;letter-spacing:.1px!important;
+  }
+  html body.muja-unified-app .muja-header :is(.search-bar,#searchBarDesktop,.muja-global-search){
+    display:flex!important;flex:1 1 auto!important;min-width:54px!important;
+    max-width:none!important;margin:0 2px!important;overflow:hidden!important;
+  }
+  html body.muja-unified-app .muja-header :is(.search-bar,#searchBarDesktop,.muja-global-search) form{
+    display:flex!important;width:100%!important;min-width:0!important;height:36px!important;
+    min-height:36px!important;border-radius:11px!important;
+  }
+  html body.muja-unified-app .muja-header :is(.search-bar,#searchBarDesktop,.muja-global-search) input{
+    flex:1 1 auto!important;min-width:0!important;width:100%!important;
+    height:34px!important;min-height:34px!important;padding:0 7px!important;font-size:10px!important;
+  }
+  html body.muja-unified-app .muja-header :is(.search-bar,#searchBarDesktop,.muja-global-search) button{
+    flex:0 0 34px!important;width:34px!important;min-width:34px!important;
+    height:32px!important;min-height:32px!important;padding:0!important;
+    font-size:0!important;border-radius:9px!important;
+  }
+  html body.muja-unified-app .muja-header .header-actions{
+    display:flex!important;flex:0 0 auto!important;gap:4px!important;margin:0!important;
+  }
+  html body.muja-unified-app .muja-header .header-actions :is(.theme-toggle,.action-btn,.action-btn1,.saved-products-trigger){
+    display:inline-flex!important;flex:0 0 32px!important;
+    width:32px!important;min-width:32px!important;height:34px!important;min-height:34px!important;
+    padding:0!important;border-radius:10px!important;
+  }
+  html body.muja-unified-app .muja-header .header-actions svg{
+    width:16px!important;height:16px!important;max-width:16px!important;max-height:16px!important;
+  }
+  html body.muja-unified-app .muja-header .saved-products-trigger .cart-badge{
+    position:absolute!important;top:-5px!important;right:-5px!important;
+    min-width:15px!important;height:15px!important;padding:0 3px!important;
+    font-size:8px!important;
+  }
+  html body.muja-unified-app .muja-header .user-avatar,
+  html body.muja-unified-app .muja-header #userAvatarBtn{
+    display:inline-flex!important;
+  }
+
+  /* Android-style bottom app bar */
+  html body.muja-unified-app .mobile-nav{
+    display:block!important;position:fixed!important;
+    left:0!important;right:0!important;bottom:0!important;top:auto!important;
+    width:100%!important;height:calc(var(--muja-nav-bottom-height) + env(safe-area-inset-bottom))!important;
+    padding:7px 8px calc(7px + env(safe-area-inset-bottom))!important;
+    margin:0!important;z-index:600!important;
+    background:rgba(16,22,20,.96)!important;
+    border:0!important;border-top:1px solid rgba(226,236,232,.14)!important;
+    border-radius:18px 18px 0 0!important;
+    box-shadow:0 -12px 32px rgba(0,0,0,.28)!important;
+    backdrop-filter:blur(22px) saturate(150%)!important;
+    -webkit-backdrop-filter:blur(22px) saturate(150%)!important;
+  }
+  html body.muja-unified-app.light-mode .mobile-nav{
+    background:rgba(247,249,247,.97)!important;
+    border-top-color:rgba(20,30,25,.12)!important;
+  }
+  html body.muja-unified-app .mobile-nav-menu{
+    display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    align-items:center!important;justify-items:stretch!important;
+    width:100%!important;height:100%!important;gap:3px!important;
+    margin:0!important;padding:0!important;
+  }
+  html body.muja-unified-app .mobile-nav-item{
+    display:flex!important;flex-direction:column!important;align-items:center!important;
+    justify-content:center!important;gap:3px!important;
+    min-width:0!important;min-height:54px!important;width:100%!important;
+    margin:0!important;padding:5px 2px!important;
+    border:1px solid transparent!important;border-radius:13px!important;
+    background:transparent!important;color:#9ba7a1!important;
+    font-family:'Outfit',sans-serif!important;font-size:10px!important;
+    font-weight:650!important;line-height:1.15!important;text-decoration:none!important;
+    white-space:nowrap!important;overflow:hidden!important;
+  }
+  html body.muja-unified-app .mobile-nav-item svg{
+    display:block!important;width:21px!important;height:21px!important;
+    min-width:21px!important;min-height:21px!important;flex:0 0 21px!important;
+    stroke:currentColor!important;fill:none!important;
+  }
+  html body.muja-unified-app .mobile-nav-item.active,
+  html body.muja-unified-app .mobile-nav-item[aria-current="page"]{
+    color:#1b1c17!important;
+    background:linear-gradient(125deg,var(--muja-gold-light),var(--muja-gold))!important;
+    border-color:rgba(255,231,123,.45)!important;
+    box-shadow:0 5px 16px rgba(243,211,74,.16)!important;
+  }
+  html body.muja-unified-app main.container,
+  html body.muja-unified-app main.container-custom,
+  html body.muja-unified-app .main-content{
+    width:100%!important;max-width:none!important;margin:0!important;
+    padding:16px 12px 30px!important;
+  }
+  html body.muja-unified-app .main-content>.container{
+    width:100%!important;max-width:none!important;padding:0!important;
+  }
+  html body.muja-unified-app .muja-footer,
+  html body.muja-unified-app footer.legal-footer{
+    margin-bottom:10px!important;padding-bottom:18px!important;
+  }
+
+  /* Saved products opens as a drawer above the bottom app bar. */
+  html body.muja-unified-app :is(#cartSidebar,.cart-sidebar){
+    position:fixed!important;top:72px!important;right:10px!important;
+    bottom:calc(var(--muja-nav-bottom-height) + env(safe-area-inset-bottom) + 10px)!important;
+    left:auto!important;width:min(380px,calc(100vw - 20px))!important;
+    max-width:380px!important;height:auto!important;max-height:none!important;
+    display:flex!important;flex-direction:column!important;
+    transform:translateX(calc(100% + 20px))!important;
+    opacity:0!important;visibility:hidden!important;pointer-events:none!important;
+    z-index:550!important;border-radius:20px!important;
+  }
+  html body.muja-unified-app :is(#cartSidebar,.cart-sidebar).open{
+    transform:translateX(0)!important;opacity:1!important;visibility:visible!important;
+    pointer-events:auto!important;
+  }
+  html body.muja-unified-app #cartOverlay,
+  html body.muja-unified-app .cart-overlay{
+    display:block!important;position:fixed!important;inset:64px 0 0!important;
+    opacity:0!important;visibility:hidden!important;pointer-events:none!important;
+    z-index:530!important;background:rgba(3,8,7,.58)!important;
+  }
+  html body.muja-unified-app #cartOverlay.open,
+  html body.muja-unified-app .cart-overlay.open{
+    opacity:1!important;visibility:visible!important;pointer-events:auto!important;
+  }
+  html body.muja-unified-app .cart-close{
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  }
+}
+
+/* Very small phones: keep the five destinations readable without horizontal scroll. */
+@media(max-width:360px){
+  html body.muja-unified-app .muja-header .site-title{font-size:12px!important;}
+  html body.muja-unified-app .muja-header .header-actions :is(.theme-toggle,.action-btn,.action-btn1,.saved-products-trigger){
+    flex-basis:29px!important;width:29px!important;min-width:29px!important;height:31px!important;min-height:31px!important;
+  }
+  html body.muja-unified-app .mobile-nav-item{font-size:9px!important;}
+}
+
+
+/* Shared MP brand mark in the fixed header (also visible when mobile sidebar is hidden). */
+html body.muja-unified-app .muja-header .site-logo{
+  display:inline-flex!important;align-items:center!important;gap:9px!important;
+  min-width:0!important;white-space:nowrap!important;
+}
+html body.muja-unified-app .muja-header .site-logo-mark{
+  display:block!important;width:32px!important;height:32px!important;flex:0 0 32px!important;
+  max-width:32px!important;max-height:32px!important;object-fit:contain!important;
+  border-radius:0!important;
+}
+@media(max-width:768px){
+  html body.muja-unified-app .muja-header .site-logo-mark{
+    width:27px!important;height:27px!important;flex-basis:27px!important;
+  }
+}
+
+
+/* Reset legacy floating-rail coordinates now that saved products lives in the header. */
+html body.muja-unified-app .muja-header #savedPanelToggle{
+  display:inline-flex!important;position:relative!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;
+  transform:none!important;margin:0!important;z-index:auto!important;
+  width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;
+}
+@media(max-width:768px){
+  html body.muja-unified-app .muja-header #savedPanelToggle{
+    position:relative!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;
+    transform:none!important;width:32px!important;min-width:32px!important;
+    height:34px!important;min-height:34px!important;
+  }
+}
+
+html body.muja-unified-app .muja-cart-shortcut{display:none!important;}

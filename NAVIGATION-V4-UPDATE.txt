@@ -1,0 +1,25 @@
+MUJAPRIME NAVIGATION V4 — UPDATE UI SAJA
+
+Perubahan:
+1. Sidebar desktop otomatis ciut saat halaman baru dimuat/di-refresh.
+2. Produk Tersimpan dipindahkan menjadi ikon di header, tepat setelah tombol Tema.
+3. Panel Produk Tersimpan dibuka sebagai drawer dari kanan hanya ketika ikon ditekan.
+4. Tidak ada kolom/sidebar Produk Tersimpan permanen di sisi kanan.
+5. Pada HP, sidebar desktop disembunyikan.
+6. Navigasi HP memakai bottom navigation ala aplikasi Android: Beranda, Produk, Poin, Top, Akun.
+7. Logo MP tampil pada header.
+8. Navbar bawah menggunakan menu aktif berwarna kuning dan tetap mempertahankan link halaman.
+
+Batas perubahan:
+- Hanya layout, CSS, ikon/branding header, dan JavaScript navigasi frontend.
+- Tidak mengubah API, endpoint, Firebase, database, autentikasi, pembayaran, transaksi, atau fungsi produk.
+- Isi utama halaman dan handler bisnis tidak diubah.
+
+File tambahan:
+- muja-navigation-v4.css
+- muja-navigation-v4.js
+
+File frontend yang disesuaikan:
+- muja-unified-ui.js
+- professional-ui.js
+- 13 halaman storefront untuk memuat stylesheet/script dan navigasi bawah.

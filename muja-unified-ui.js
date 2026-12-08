@@ -62,8 +62,9 @@
         });
         actions.appendChild(theme);
       }
-      if (!actions.querySelector('a[href="/akun-saya/"],#userAvatarBtn')) {
-        const account = document.createElement('a');
+      let account = actions.querySelector('a[href="/akun-saya/"],#userAvatarBtn');
+      if (!account) {
+        account = document.createElement('a');
         account.className = 'action-btn';
         account.href = '/akun-saya/';
         account.setAttribute('aria-label', 'Akun saya');
@@ -71,9 +72,46 @@
         account.innerHTML = userIcon;
         actions.appendChild(account);
       }
+
+      // Saved products is a compact header action beside the theme control,
+      // never a permanent right-hand rail.
+      let savedTrigger = actions.querySelector('#savedPanelToggle,.saved-products-trigger,a[onclick*="toggleCart"]');
+      if (savedTrigger && savedTrigger.tagName === 'A') {
+        const button = document.createElement('button');
+        button.type = 'button';
+        savedTrigger.replaceWith(button);
+        savedTrigger = button;
+      }
+      if (!savedTrigger) {
+        savedTrigger = document.createElement('button');
+        savedTrigger.type = 'button';
+      }
+      savedTrigger.id = 'savedPanelToggle';
+      savedTrigger.classList.remove('workspace-rail-toggle','saved-rail-toggle','muja-cart-shortcut');
+      savedTrigger.classList.add('action-btn','saved-products-trigger');
+      savedTrigger.removeAttribute('href');
+      savedTrigger.removeAttribute('onclick');
+      savedTrigger.setAttribute('type', 'button');
+      savedTrigger.setAttribute('aria-controls', 'cartSidebar');
+      savedTrigger.setAttribute('aria-expanded', 'false');
+      savedTrigger.setAttribute('aria-label', 'Buka produk tersimpan');
+      savedTrigger.title = 'Produk tersimpan';
+      savedTrigger.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.8h12a1 1 0 0 1 1 1V21l-7-4-7 4V4.8a1 1 0 0 1 1-1Z"/><path d="M9 8h6"/></svg><span class="cart-badge" id="cartBadge" aria-label="0 produk tersimpan">0</span>';
+      savedTrigger.onclick = function (event) {
+        if (event) event.preventDefault();
+        if (typeof window.toggleSavedPanel === 'function') window.toggleSavedPanel();
+        else if (typeof window.toggleCart === 'function') window.toggleCart();
+      };
+      // Keep the order: Theme → Saved products → Account.
+      actions.insertBefore(savedTrigger, account);
+
+      // Remove legacy floating saved-product shortcuts; the header icon replaces them.
+      document.querySelectorAll('.muja-cart-shortcut,.workspace-rail-toggle.saved-rail-toggle').forEach(function (node) {
+        if (node !== savedTrigger) node.remove();
+      });
     }
 
-    // Ensure every page uses the same saved-products rail footer.
+    // Ensure every page uses the same saved-products drawer footer.
     const cartPanel = document.getElementById('cartSidebar');
     if (cartPanel && !cartPanel.querySelector('.cart-rail-footer')) {
       const footer = document.createElement('div');
@@ -98,24 +136,15 @@
       else link.removeAttribute('aria-current');
     });
 
-    // Add the two NEXABOT-style rail controls if a page did not already contain them.
+    // Desktop sidebar toggle remains at the edge of the left rail.
     if (sidebar && !document.getElementById('desktopSidebarToggle')) {
       const button = document.createElement('button');
       button.type = 'button';
       button.id = 'desktopSidebarToggle';
       button.className = 'workspace-rail-toggle sidebar-rail-toggle';
       button.setAttribute('aria-controls', sidebar.id);
-      button.innerHTML = '<span aria-hidden="true">«</span>';
-      sidebar.insertAdjacentElement('afterend', button);
-    }
-    if (!document.getElementById('savedPanelToggle')) {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.id = 'savedPanelToggle';
-      button.className = 'workspace-rail-toggle saved-rail-toggle';
-      button.setAttribute('aria-controls', 'cartSidebar');
       button.innerHTML = '<span aria-hidden="true">»</span>';
-      document.body.appendChild(button);
+      sidebar.insertAdjacentElement('afterend', button);
     }
 
     const sidebarButton = document.getElementById('desktopSidebarToggle');
@@ -130,55 +159,55 @@
         const glyph = sidebarButton.querySelector('span');
         if (glyph) glyph.textContent = collapsed ? '»' : '«';
       };
+      const collapsed = body.classList.contains('muja-sidebar-collapsed');
+      sidebarButton.setAttribute('aria-expanded', String(!collapsed));
+      sidebarButton.setAttribute('aria-label', collapsed ? 'Tampilkan sidebar' : 'Ciutkan sidebar');
+      sidebarButton.title = collapsed ? 'Tampilkan sidebar' : 'Ciutkan sidebar';
+      const glyph = sidebarButton.querySelector('span');
+      if (glyph) glyph.textContent = collapsed ? '»' : '«';
     }
 
-    // Large screens keep the saved-products panel as a permanent right rail.
-    // Tablet/phone open it as a drawer, reusing the existing cart implementation.
+    // Saved products always opens as a drawer from the header icon.
     window.toggleSavedPanel = function () {
-      const wide = window.matchMedia('(min-width: 1440px)').matches;
-      const button = document.getElementById('savedPanelToggle');
-      if (wide) {
-        body.classList.toggle('muja-saved-panel-collapsed');
-        const hidden = body.classList.contains('muja-saved-panel-collapsed');
-        if (hidden && typeof window.closeCart === 'function') window.closeCart();
-        if (button) {
-          button.setAttribute('aria-expanded', String(!hidden));
-          button.setAttribute('aria-label', hidden ? 'Tampilkan produk tersimpan' : 'Sembunyikan produk tersimpan');
-          button.title = hidden ? 'Tampilkan produk tersimpan' : 'Sembunyikan produk tersimpan';
-          const glyph = button.querySelector('span');
-          if (glyph) glyph.textContent = hidden ? '«' : '»';
+      const panel = document.getElementById('cartSidebar');
+      const isOpen = !!(panel && panel.classList.contains('open'));
+      if (isOpen) {
+        if (typeof window.closeCart === 'function') window.closeCart();
+        else {
+          panel.classList.remove('open');
+          document.getElementById('cartOverlay')?.classList.remove('open');
         }
-      } else {
-        const panel = document.getElementById('cartSidebar');
-        const isOpen = !!(panel && panel.classList.contains('open'));
-        if (isOpen && typeof window.closeCart === 'function') window.closeCart();
-        else if (typeof window.toggleCart === 'function') window.toggleCart();
-        const open = !!(document.getElementById('cartSidebar') && document.getElementById('cartSidebar').classList.contains('open'));
-        if (button) {
-          button.setAttribute('aria-expanded', String(open));
-          button.setAttribute('aria-label', open ? 'Tutup produk tersimpan' : 'Buka produk tersimpan');
-          button.title = open ? 'Tutup produk tersimpan' : 'Buka produk tersimpan';
-          const glyph = button.querySelector('span');
-          if (glyph) glyph.textContent = open ? '×' : '»';
-        }
+      } else if (typeof window.toggleCart === 'function') {
+        window.toggleCart();
+      } else if (panel) {
+        panel.classList.add('open');
+        document.getElementById('cartOverlay')?.classList.add('open');
       }
+      syncSavedTrigger();
     };
-    const savedButton = document.getElementById('savedPanelToggle');
-    if (savedButton) {
-      savedButton.onclick = window.toggleSavedPanel;
-      const wide = window.matchMedia('(min-width: 1440px)').matches;
-      const hidden = body.classList.contains('muja-saved-panel-collapsed');
-      savedButton.setAttribute('aria-expanded', String(wide && !hidden));
-      savedButton.setAttribute('aria-label', wide ? (hidden ? 'Tampilkan produk tersimpan' : 'Sembunyikan produk tersimpan') : 'Buka produk tersimpan');
-      savedButton.title = savedButton.getAttribute('aria-label');
-      const glyph = savedButton.querySelector('span');
-      if (glyph) glyph.textContent = wide && !hidden ? '«' : '»';
+
+    function syncSavedTrigger() {
+      const trigger = document.getElementById('savedPanelToggle');
+      const open = !!(document.getElementById('cartSidebar') && document.getElementById('cartSidebar').classList.contains('open'));
+      if (!trigger) return;
+      trigger.setAttribute('aria-expanded', String(open));
+      trigger.setAttribute('aria-label', open ? 'Tutup produk tersimpan' : 'Buka produk tersimpan');
+      trigger.title = open ? 'Tutup produk tersimpan' : 'Produk tersimpan';
     }
 
-    // On phones, default to the compact icon rail, just like the desktop compact mode.
-    if (window.matchMedia('(max-width: 768px)').matches) {
-      body.classList.add('muja-sidebar-collapsed', 'muja-saved-panel-collapsed');
-    }
+    // The desktop starts with a compact rail; mobile uses the bottom navigation instead.
+    body.classList.add('muja-sidebar-collapsed');
+    body.classList.remove('muja-saved-panel-collapsed');
+    const savedTrigger = document.getElementById('savedPanelToggle');
+    if (savedTrigger) savedTrigger.onclick = function (event) {
+      if (event) event.preventDefault();
+      window.toggleSavedPanel();
+    };
+    document.addEventListener('click', function (event) {
+      if (event.target.closest('.cart-close') || event.target.id === 'cartOverlay') {
+        window.setTimeout(syncSavedTrigger, 0);
+      }
+    });
 
     // Make the new header search work on all pages without changing product APIs.
     const params = new URLSearchParams(window.location.search);
@@ -213,20 +242,7 @@
       if (searchInput) searchInput.value = params.get('q') || '';
     }
 
-    // Keep the saved-products rail button state synchronized if a drawer is closed elsewhere.
-    document.addEventListener('click', function (event) {
-      if (event.target.closest('.cart-close') || event.target.id === 'cartOverlay') {
-        const button = document.getElementById('savedPanelToggle');
-        if (button && window.innerWidth < 1440) {
-          button.setAttribute('aria-expanded', 'false');
-          button.setAttribute('aria-label', 'Buka produk tersimpan');
-          const glyph = button.querySelector('span');
-          if (glyph) glyph.textContent = '»';
-        }
-      }
-    });
-
-    // Hide old mobile bottom navigation: the left rail is the single navigation system.
-    document.querySelectorAll('.mobile-nav').forEach(function (nav) { nav.setAttribute('aria-hidden', 'true'); });
+    // The shared Android-style bottom navigation remains available on phones.
+    document.querySelectorAll('.mobile-nav').forEach(function (nav) { nav.removeAttribute('aria-hidden'); });
   });
 })();
