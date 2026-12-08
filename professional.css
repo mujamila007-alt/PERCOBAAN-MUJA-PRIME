@@ -727,3 +727,188 @@ body.light-mode::before,body.light-mode::after{opacity:.07 !important;}
 @media (max-width:768px){
   #desktopSidebarToggle,#savedPanelToggle{display:none !important;}
 }
+
+
+/* ============================================================
+   MUJA PRIME — USER-PROVIDED MP BRAND + FONT AWESOME SIDEBAR
+   Presentation-only overrides. Mobile keeps the desktop app-shell.
+   ============================================================ */
+.sidebar-brand{
+  display:flex !important;align-items:center !important;justify-content:flex-start !important;
+  gap:11px !important;min-width:0 !important;width:100% !important;
+  color:#f4f4f4 !important;text-decoration:none !important;
+}
+.sidebar-brand img{
+  display:block !important;width:40px !important;height:40px !important;flex:0 0 40px !important;
+  object-fit:contain !important;border-radius:0 !important;max-width:none !important;
+}
+.sidebar-brand span{
+  display:block !important;min-width:0 !important;color:#f4f4f4 !important;
+  font-size:16px !important;font-weight:850 !important;letter-spacing:.025em !important;
+  line-height:1.1 !important;white-space:nowrap !important;
+}
+.sidebar-menu li a::before{display:none !important;content:none !important;}
+.sidebar-menu li a > i{
+  display:inline-flex !important;align-items:center !important;justify-content:center !important;
+  width:21px !important;min-width:21px !important;height:21px !important;flex:0 0 21px !important;
+  color:#929496 !important;font-size:17px !important;line-height:1 !important;
+}
+.sidebar-menu li a > span{display:inline-block !important;min-width:0 !important;}
+.sidebar-menu li a:hover > i{color:var(--nexa-gold,#f6c933) !important;}
+.sidebar-menu li a[aria-current="page"] > i{color:#171717 !important;}
+
+@media (min-width:769px){
+  body:has(.muja-sidebar){padding-left:var(--pro-sidebar-w,252px) !important;}
+  .muja-sidebar,#sidebar-toggle:checked ~ .muja-sidebar{
+    top:0 !important;height:100dvh !important;max-height:100dvh !important;
+    border-radius:0 !important;padding-top:8px !important;
+  }
+  .sidebar-header{min-height:66px !important;padding:12px 18px !important;}
+  body.muja-sidebar-collapsed .sidebar-brand{justify-content:center !important;gap:0 !important;}
+  body.muja-sidebar-collapsed .sidebar-brand img{width:42px !important;height:42px !important;flex-basis:42px !important;}
+  body.muja-sidebar-collapsed .sidebar-brand span{display:none !important;}
+  body.muja-sidebar-collapsed .sidebar-menu li a > span{display:none !important;}
+  body.muja-sidebar-collapsed .sidebar-menu li a > i{width:24px !important;min-width:24px !important;height:24px !important;font-size:20px !important;}
+}
+
+/* Phone and small tablet: keep the same left rail + top bar + content composition. */
+@media (max-width:768px){
+  body.muja-home-app{
+    --pro-sidebar-w:76px;
+    padding-top:64px !important;padding-left:76px !important;padding-right:0 !important;
+    padding-bottom:18px !important;overflow-x:hidden !important;
+    background:
+      linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px),
+      var(--nexa-bg,#0d0e0f) !important;
+    transition:padding-left .25s ease !important;
+  }
+  body.muja-home-app .top-bar,
+  body.muja-home-app .mobile-nav,
+  body.muja-home-app #searchBarMobile{display:none !important;}
+  body.muja-home-app .muja-header{
+    position:fixed !important;top:0 !important;left:76px !important;right:0 !important;
+    width:auto !important;height:64px !important;min-height:64px !important;
+    margin:0 !important;padding:0 !important;border-radius:0 !important;
+    background:rgba(13,14,15,.96) !important;border-bottom:1px solid var(--nexa-line) !important;
+    z-index:130 !important;
+  }
+  body.muja-home-app .muja-header .container{
+    width:100% !important;max-width:none !important;margin:0 !important;padding:0 9px !important;
+  }
+  body.muja-home-app .header-wrapper{height:64px !important;min-height:64px !important;gap:7px !important;}
+  body.muja-home-app .logo-section{display:none !important;}
+  body.muja-home-app #searchBarDesktop{
+    display:block !important;flex:1 1 auto !important;min-width:0 !important;max-width:none !important;margin:0 !important;
+  }
+  body.muja-home-app #searchBarDesktop form{
+    min-height:38px !important;height:38px !important;border-radius:11px !important;
+    background:#191a1b !important;border:1px solid var(--nexa-line) !important;
+  }
+  body.muja-home-app #searchBarDesktop input{width:100% !important;min-width:0 !important;padding:7px 9px !important;font-size:11px !important;}
+  body.muja-home-app #searchBarDesktop input::placeholder{color:#85878a !important;}
+  body.muja-home-app #searchBarDesktop button{display:none !important;}
+  body.muja-home-app .header-actions{display:flex !important;flex:0 0 auto !important;gap:4px !important;margin:0 !important;}
+  body.muja-home-app .header-actions .search-toggle{display:none !important;}
+  body.muja-home-app .header-actions .theme-toggle,
+  body.muja-home-app .header-actions .action-btn,
+  body.muja-home-app .header-actions .action-btn1{
+    display:flex !important;width:34px !important;height:34px !important;min-width:34px !important;
+    min-height:34px !important;padding:0 !important;border-radius:10px !important;
+    background:#191a1b !important;border:1px solid var(--nexa-line) !important;color:#e8e8e8 !important;
+  }
+  body.muja-home-app .header-actions .theme-toggle{display:none !important;}
+  body.muja-home-app .muja-sidebar{
+    position:fixed !important;top:0 !important;left:0 !important;right:auto !important;bottom:0 !important;
+    width:76px !important;height:100dvh !important;max-height:100dvh !important;min-height:0 !important;
+    margin:0 !important;padding:8px 0 12px !important;display:flex !important;flex-direction:column !important;
+    transform:none !important;border:0 !important;border-right:1px solid var(--nexa-line) !important;
+    border-radius:0 !important;background:#101112 !important;box-shadow:8px 0 28px rgba(0,0,0,.2) !important;
+    z-index:150 !important;overflow:hidden !important;transition:width .25s ease !important;
+  }
+  body.muja-home-app .sidebar-header{display:flex !important;flex:0 0 58px !important;min-height:58px !important;
+    justify-content:center !important;padding:7px 8px !important;border:0 !important;}
+  body.muja-home-app .sidebar-brand{justify-content:center !important;gap:0 !important;}
+  body.muja-home-app .sidebar-brand img{width:42px !important;height:42px !important;flex-basis:42px !important;}
+  body.muja-home-app .sidebar-brand span{display:none !important;}
+  body.muja-home-app .sidebar-close,
+  body.muja-home-app .sidebar-footer{display:none !important;}
+  body.muja-home-app .sidebar-content{display:block !important;flex:1 1 auto !important;min-height:0 !important;
+    width:100% !important;max-width:none !important;margin:6px 0 !important;padding:0 9px 10px !important;
+    overflow-x:hidden !important;overflow-y:auto !important;}
+  body.muja-home-app .sidebar-menu{display:flex !important;flex-direction:column !important;align-items:stretch !important;
+    gap:7px !important;width:100% !important;padding:0 !important;margin:0 !important;}
+  body.muja-home-app .sidebar-menu li{display:block !important;width:100% !important;border:0 !important;}
+  body.muja-home-app .sidebar-menu li::before{display:none !important;}
+  body.muja-home-app .sidebar-menu li a{
+    display:flex !important;align-items:center !important;justify-content:center !important;gap:0 !important;
+    width:56px !important;height:52px !important;min-height:52px !important;margin:0 auto !important;padding:0 !important;
+    border:1px solid transparent !important;border-radius:14px !important;background:transparent !important;
+    color:#999b9d !important;font-size:0 !important;line-height:0 !important;text-align:center !important;
+  }
+  body.muja-home-app .sidebar-menu li a > span{display:none !important;}
+  body.muja-home-app .sidebar-menu li a > i{display:inline-flex !important;width:24px !important;min-width:24px !important;
+    height:24px !important;font-size:20px !important;color:#999b9d !important;}
+  body.muja-home-app .sidebar-menu li a:hover{background:rgba(255,255,255,.055) !important;color:#fff !important;}
+  body.muja-home-app .sidebar-menu li a[aria-current="page"]{
+    color:#171717 !important;background:linear-gradient(135deg,var(--nexa-gold-2),var(--nexa-gold)) !important;
+    box-shadow:0 5px 12px rgba(246,201,51,.16) !important;
+  }
+  body.muja-home-app .sidebar-menu li a[aria-current="page"] > i{color:#171717 !important;}
+  body.muja-home-app.muja-sidebar-collapsed .muja-sidebar{width:76px !important;}
+  body.muja-home-app:not(.muja-sidebar-collapsed) .muja-sidebar{
+    width:min(248px,calc(100vw - 76px)) !important;box-shadow:14px 0 40px rgba(0,0,0,.5) !important;
+  }
+  body.muja-home-app:not(.muja-sidebar-collapsed) .sidebar-header{justify-content:flex-start !important;padding-left:18px !important;}
+  body.muja-home-app:not(.muja-sidebar-collapsed) .sidebar-brand{justify-content:flex-start !important;gap:10px !important;}
+  body.muja-home-app:not(.muja-sidebar-collapsed) .sidebar-brand span{display:block !important;font-size:15px !important;}
+  body.muja-home-app:not(.muja-sidebar-collapsed) .sidebar-content{padding:0 10px 10px !important;}
+  body.muja-home-app:not(.muja-sidebar-collapsed) .sidebar-menu li a{
+    width:100% !important;height:auto !important;min-height:44px !important;justify-content:flex-start !important;
+    gap:11px !important;padding:10px 12px !important;font-size:12px !important;line-height:1.3 !important;text-align:left !important;
+  }
+  body.muja-home-app:not(.muja-sidebar-collapsed) .sidebar-menu li a > span{display:inline-block !important;}
+  body.muja-home-app:not(.muja-sidebar-collapsed) .sidebar-menu li a > i{width:21px !important;min-width:21px !important;font-size:17px !important;}
+  body.muja-home-app .sidebar-overlay{display:none !important;}
+  body.muja-home-app #desktopSidebarToggle{display:flex !important;top:50% !important;left:58px !important;transform:translateY(-50%) !important;
+    width:34px !important;height:34px !important;z-index:190 !important;}
+  body.muja-home-app:not(.muja-sidebar-collapsed) #desktopSidebarToggle{left:min(230px,calc(100vw - 94px)) !important;}
+  body.muja-home-app #savedPanelToggle{display:flex !important;top:50% !important;right:0 !important;transform:translateY(-50%) !important;
+    width:34px !important;height:34px !important;z-index:190 !important;}
+  body.muja-home-app:not(.muja-saved-panel-collapsed) #savedPanelToggle{right:min(84vw,330px) !important;}
+  body.muja-home-app #cartSidebar,
+  body.muja-home-app #cartSidebar.open{
+    position:fixed !important;top:10px !important;right:10px !important;bottom:10px !important;left:auto !important;
+    width:min(84vw,330px) !important;max-width:330px !important;height:auto !important;max-height:none !important;
+    display:flex !important;flex-direction:column !important;transform:none !important;
+    border:1px solid var(--nexa-line) !important;border-radius:19px !important;background:#151617 !important;
+    box-shadow:0 18px 48px rgba(0,0,0,.5) !important;z-index:175 !important;overflow:hidden !important;
+    transition:right .25s ease !important;
+  }
+  body.muja-home-app.muja-saved-panel-collapsed #cartSidebar:not(.open){right:-360px !important;}
+  body.muja-home-app .cart-header{padding:15px 14px !important;border-bottom:1px solid var(--nexa-line) !important;}
+  body.muja-home-app .cart-header h3{font-size:13px !important;color:#f4f4f4 !important;}
+  body.muja-home-app .cart-close{display:flex !important;}
+  body.muja-home-app .cart-items{flex:1 1 auto !important;min-height:0 !important;overflow-y:auto !important;padding:12px !important;}
+  body.muja-home-app .cart-rail-footer{display:block !important;}
+  body.muja-home-app #cartOverlay{z-index:165 !important;}
+  body.muja-home-app .main-content{min-height:calc(100dvh - 64px) !important;padding:8px 0 28px !important;}
+  body.muja-home-app .main-content>.container{width:100% !important;max-width:none !important;margin:0 !important;padding:0 10px !important;}
+  body.muja-home-app .hero-slider{margin:8px 0 12px !important;border-radius:14px !important;}
+  body.muja-home-app .hero-banner{min-height:140px !important;padding:18px 16px !important;}
+  body.muja-home-app .hero-content{min-height:100px !important;}
+  body.muja-home-app .hero-content h2{font-size:clamp(17px,5vw,23px) !important;}
+  body.muja-home-app .hero-content p{font-size:11px !important;line-height:1.5 !important;}
+  body.muja-home-app .main-category-shortcuts{padding:6px 0 12px !important;}
+  body.muja-home-app .main-category-list{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:8px !important;}
+  body.muja-home-app .product-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:8px !important;}
+  body.muja-home-app .product-card{border-radius:13px !important;}
+  body.muja-home-app .muja-footer{padding-bottom:20px !important;}
+}
+
+@media (max-width:380px){
+  body.muja-home-app .header-actions .action-btn{width:30px !important;min-width:30px !important;height:32px !important;}
+  body.muja-home-app #searchBarDesktop input{font-size:10px !important;padding-left:7px !important;}
+  body.muja-home-app .main-category-list,
+  body.muja-home-app .product-grid{grid-template-columns:minmax(0,1fr) !important;}
+}

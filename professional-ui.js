@@ -17,6 +17,11 @@ window.toggleSavedPanel = function(){
   const body = document.body;
   if (!body) return;
   const hidden = body.classList.toggle('muja-saved-panel-collapsed');
+  // Close the legacy cart overlay when the dedicated saved-products rail is hidden.
+  if (hidden) {
+    document.getElementById('cartSidebar')?.classList.remove('open');
+    document.getElementById('cartOverlay')?.classList.remove('open');
+  }
   const button = document.getElementById('savedPanelToggle');
   if (button) {
     button.setAttribute('aria-expanded', String(!hidden));
@@ -45,6 +50,36 @@ window.toggleAdminSidebar = function(){
   ready(() => {
     document.documentElement.classList.add('muja-pro-ui');
     if (document.body) document.body.dataset.mujaUi = 'professional';
+
+
+    // Match the desktop app-shell on narrow screens: compact icon rails stay visible.
+    // These classes affect layout only; they do not touch cart data or application state.
+    if (document.body) {
+      const isStore = document.body.classList.contains('muja-home-app');
+      const isAdmin = !!document.getElementById('mainPanel');
+      if (isStore && window.matchMedia('(max-width: 768px)').matches) {
+        document.body.classList.add('muja-sidebar-collapsed', 'muja-saved-panel-collapsed');
+      }
+      if (isAdmin && window.matchMedia('(max-width: 900px)').matches) {
+        document.body.classList.add('admin-sidebar-collapsed');
+      }
+      const syncRailButton = (id, collapsed, collapsedLabel, expandedLabel, collapsedGlyph, expandedGlyph) => {
+        const button = document.getElementById(id);
+        if (!button) return;
+        button.setAttribute('aria-expanded', String(!collapsed));
+        button.setAttribute('aria-label', collapsed ? expandedLabel : collapsedLabel);
+        button.title = collapsed ? expandedLabel : collapsedLabel;
+        const glyph = button.querySelector('span');
+        if (glyph) glyph.textContent = collapsed ? collapsedGlyph : expandedGlyph;
+      };
+      if (isStore) {
+        syncRailButton('desktopSidebarToggle', document.body.classList.contains('muja-sidebar-collapsed'), 'Ciutkan sidebar', 'Tampilkan sidebar', '»', '«');
+        syncRailButton('savedPanelToggle', document.body.classList.contains('muja-saved-panel-collapsed'), 'Sembunyikan produk tersimpan', 'Tampilkan produk tersimpan', '«', '»');
+      }
+      if (isAdmin) {
+        syncRailButton('adminSidebarToggle', document.body.classList.contains('admin-sidebar-collapsed'), 'Ciutkan menu admin', 'Tampilkan menu admin', '»', '«');
+      }
+    }
 
     // Better accessibility without changing handlers.
     document.querySelectorAll('a[target="_blank"]').forEach(a => a.setAttribute('rel','noopener noreferrer'));
