@@ -100,8 +100,12 @@
   [0x274C,0x2715,0x2716].forEach(function(c){ glyph(c, 'x'); });
   [0x26A0].forEach(function(c){ glyph(c, 'warning'); });
   [0x2795].forEach(function(c){ glyph(c, 'plus'); });
-  [0x2728,0x2726,0x1F44B].forEach(function(c){ glyph(c, 'sparkle'); });
+  [0x2728,0x2726].forEach(function(c){ glyph(c, 'sparkle'); }); glyph(0x1F44B, 'user');
   glyph(0x2615, 'coffee'); glyph(0x1F381, 'gift'); glyph(0x1F3C6, 'trophy'); glyph(0x1F3E0, 'home'); glyph(0x1F451, 'crown'); glyph(0x1F465, 'users'); glyph(0x1F4A1, 'bulb'); glyph(0x1F4AC, 'chat'); glyph(0x1F4B0, 'money'); glyph(0x1F4BE, 'save'); glyph(0x1F4C1, 'folder'); glyph(0x1F4C4, 'file'); glyph(0x1F4CA, 'chart'); glyph(0x1F4CB, 'clipboard'); glyph(0x1F4CC, 'pin'); glyph(0x1F4E5, 'download'); glyph(0x1F4E6, 'package'); glyph(0x1F4ED, 'inbox'); glyph(0x1F4F8, 'camera'); glyph(0x1F50D, 'search'); glyph(0x1F510, 'lock'); glyph(0x1F517, 'link'); glyph(0x1F525, 'fire'); glyph(0x1F5D1, 'trash'); glyph(0x1F6AA, 'logout'); glyph(0x1F447, 'arrowDown'); glyph(0x1F3AF, 'target'); glyph(0x1F4CD, 'location'); glyph(0x1F4DE, 'phone'); glyph(0x1F4F2, 'mobile'); glyph(0x1F680, 'rocket'); glyph(0x1F916, 'robot'); glyph(0x1F4F7, 'camera'); glyph(0x1F4C5, 'calendar'); glyph(0x1F4E7, 'mail'); glyph(0x1F534, 'status'); glyph(0x1F7E1, 'status'); glyph(0x1F512, 'lock'); glyph(0x26D4, 'stop'); glyph(0x1F464, 'user'); glyph(0x1F4B3, 'card'); glyph(0x1F4F1, 'mobile'); glyph(0x26A1, 'bolt'); glyph(0x1F3EA, 'store'); glyph(0x1F396, 'medal'); glyph(0x1F504, 'refresh'); glyph(0x1F947, 'trophy'); glyph(0x1F948, 'medal'); glyph(0x1F949, 'medal'); glyph(0x1F64F, 'sparkle');
+  // Additional common interface pictograms use the same monochrome SVG family.
+  glyph(0x23F0, 'clock'); glyph(0x23F3, 'clock');
+  glyph(0x1F6D2, 'cart'); glyph(0x1F4DD, 'clipboard');
+  glyph(0x2B50, 'medal'); glyph(0x1F195, 'tag');
 
   var EMOJI_TEST = /[\u2600-\u27BF]|\uD83C[\uDF00-\uDFFF]|\uD83D[\uDC00-\uDEFF]|\uD83E[\uDD00-\uDDFF]/;
   var SKIP_TAGS = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEXTAREA: 1, INPUT: 1, SELECT: 1, OPTION: 1, SVG: 1, PATH: 1 };

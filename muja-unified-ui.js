@@ -6,6 +6,8 @@
     : fn();
 
   const userIcon = '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
+  const moonIcon = '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.8 8.8 0 1 0 20.5 14.5Z"/></svg>';
+  const sunIcon = '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>';
 
   ready(function () {
     const body = document.body;
@@ -24,7 +26,7 @@
       form.id = 'mujaUnifiedSearch';
       form.setAttribute('role', 'search');
       form.setAttribute('aria-label', 'Cari produk Muja Prime');
-      form.innerHTML = '<input type="search" name="q" autocomplete="off" placeholder="Cari produk..." aria-label="Cari produk"><button type="submit" aria-label="Cari"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span>Cari</span></button>';
+      form.innerHTML = '<input type="search" name="q" autocomplete="off" placeholder="Cari produk..." aria-label="Cari produk"><button type="submit" aria-label="Cari"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Cari</span></button>';
       form.addEventListener('submit', function (event) {
         event.preventDefault();
         const input = form.querySelector('input');
@@ -52,10 +54,11 @@
         theme.className = 'theme-toggle';
         theme.title = 'Ganti tema';
         theme.setAttribute('aria-label', 'Ganti tema');
-        theme.innerHTML = '<i class="fa-regular fa-moon" aria-hidden="true"></i>';
+        theme.innerHTML = body.classList.contains('light-mode') ? sunIcon : moonIcon;
         theme.addEventListener('click', function () {
           if (typeof window.toggleTheme === 'function') window.toggleTheme();
           else body.classList.toggle('light-mode');
+          theme.innerHTML = body.classList.contains('light-mode') ? sunIcon : moonIcon;
         });
         actions.appendChild(theme);
       }

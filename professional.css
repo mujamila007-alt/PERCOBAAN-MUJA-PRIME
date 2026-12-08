@@ -513,13 +513,6 @@ body.light-mode::before,body.light-mode::after{opacity:.07 !important;}
   .sidebar-close,.sidebar-footer{display:none !important;}
   .sidebar-content{padding:18px 14px 24px !important;}
   .sidebar-menu{gap:5px !important;}
-  .sidebar-menu li:nth-child(1)::before,
-  .sidebar-menu li:nth-child(5)::before{
-    display:block;padding:13px 10px 7px;color:#66696c;
-    font-size:9px;font-weight:800;letter-spacing:.16em;
-  }
-  .sidebar-menu li:nth-child(1)::before{content:"MENU UTAMA";padding-top:4px;}
-  .sidebar-menu li:nth-child(5)::before{content:"INFORMASI";padding-top:18px;}
   .sidebar-menu li a{
     min-height:43px !important;padding:10px 12px !important;gap:11px !important;
     border:1px solid transparent !important;border-radius:11px !important;
@@ -527,30 +520,15 @@ body.light-mode::before,body.light-mode::after{opacity:.07 !important;}
     letter-spacing:0 !important;text-transform:none !important;
     background:transparent !important;box-shadow:none !important;
   }
-  .sidebar-menu li a::before{
-    display:inline-flex;align-items:center;justify-content:center;flex:0 0 19px;
-    width:19px;height:19px;color:#85888a;font-size:17px;line-height:1;
-  }
-  .sidebar-menu li:nth-child(1) a::before{content:"⌂";font-size:20px;}
-  .sidebar-menu li:nth-child(2) a::before{content:"▦";}
-  .sidebar-menu li:nth-child(3) a::before{content:"✧";}
-  .sidebar-menu li:nth-child(4) a::before{content:"♛";font-size:15px;}
-  .sidebar-menu li:nth-child(5) a::before{content:"✉";}
-  .sidebar-menu li:nth-child(6) a::before{content:"ⓘ";font-size:15px;}
-  .sidebar-menu li:nth-child(7) a::before{content:"!";font-weight:800;}
-  .sidebar-menu li:nth-child(8) a::before{content:"▤";}
-  .sidebar-menu li:nth-child(9) a::before{content:"≡";}
   .sidebar-menu li a:hover{
     color:#fff !important;background:rgba(255,255,255,.055) !important;
     border-color:rgba(255,255,255,.045) !important;transform:none !important;
   }
-  .sidebar-menu li a:hover::before{color:var(--nexa-gold);}
   .sidebar-menu li a[aria-current="page"]{
     color:var(--nexa-gold-ink) !important;
     background:linear-gradient(135deg,var(--nexa-gold-2),var(--nexa-gold)) !important;
     border-color:transparent !important;box-shadow:0 5px 14px rgba(246,201,51,.16) !important;
   }
-  .sidebar-menu li a[aria-current="page"]::before{color:#171717 !important;}
   .sidebar-menu li a::after{display:none !important;}
 
   /* Compact toolbar in the workspace column */
@@ -699,10 +677,6 @@ body.light-mode::before,body.light-mode::after{opacity:.07 !important;}
     margin:0 auto !important;padding:0 !important;gap:0 !important;
     justify-content:center !important;text-align:center !important;font-size:0 !important;
     border-radius:14px !important;
-  }
-  body.muja-sidebar-collapsed .sidebar-menu li a::before{
-    display:inline-flex !important;flex:0 0 22px !important;width:22px !important;height:22px !important;
-    font-size:20px !important;
   }
   body.muja-sidebar-collapsed #desktopSidebarToggle{left:78px !important;}
 }
